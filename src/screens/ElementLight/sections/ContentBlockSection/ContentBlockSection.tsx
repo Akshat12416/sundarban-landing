@@ -30,21 +30,21 @@ const Separator = ({ orientation = "horizontal", className = "" }) => {
 export const ContentBlockSection = (): JSX.Element => {
   const steps = [
     {
-      title: "Step 1: Submit Your Afforestation Project for Verification",
+      title: "Step 1: List Your Waste via Mobile App",
       description:
-        "Easily upload your project details and evidence for review.",
+        "Upload waste images, quantity, and location through our easy-to-use mobile interface.",
       action: "Submit",
     },
     {
-      title: "Step 2: Get Your Project Verified and Approved",
-      description: "Our experts review and validate your project credentials.",
+      title: "Step 2: AI Verification & Recycler Routing",
+      description: "Our hybrid AI classifies waste and routes it to authorized recyclers or composting hubs.",
       action: "Verify",
     },
     {
-      title: "Step 3: Earn and Trade Carbon Credits",
+      title: "Step 3: Earn Carbon Credits & Get Paid",
       description:
-        "Start earning credits and participate in the carbon market.",
-      action: "Trade",
+        "Receive dual-mode payments (bank/crypto) based on verified environmental impact.",
+      action: "Claim",
     },
   ];
 
@@ -57,7 +57,7 @@ export const ContentBlockSection = (): JSX.Element => {
           <div className="flex justify-end items-end pt-[89px]">
             <div className="text-left space-y-[1px]">
               <p className="w-[300px] font-normal text-[#575757] text-[15px] tracking-[0] leading-[19.2px]">
-                Every action on our platform is tracked, validated, and recorded transparently using blockchain technology. From project submission to credit issuance, every step is carefully monitored to ensure genuine sustainability.
+                Every waste submission on our platform is tracked, classified by AI, and verified using blockchain technology. From collection to carbon credit generation, every step is monitored to ensure authentic waste recovery and environmental impact.
               </p>
             </div>
           </div>
@@ -66,7 +66,7 @@ export const ContentBlockSection = (): JSX.Element => {
 
           <div className="flex-shrink-0">
             <h2 className="text-right font-bold text-black text-[60.2px] tracking-[-1.86px] leading-[62px]">
-               Verified <br/>Sustainability, <br/> Every Step.
+               Verified <br/>Waste Recovery, <br/> Every Step.
             </h2>
           </div>
         </div>
@@ -74,15 +74,15 @@ export const ContentBlockSection = (): JSX.Element => {
         {/* Mobile and Tablet Layout */}
         <div className="lg:hidden text-center space-y-8">
           <h2 className="font-bold text-black text-5xl md:text-5xl xl:text-5xl tracking-tight leading-tight">
-            Verified <br/>Sustainability, <br/> Every Step.
+            Verified <br/>Waste Recovery, <br/> Every Step.
           </h2>
           
           <Separator className="w-20 h-px bg-gray-300 mx-auto" />
           
           <p className="font-normal text-[#575757] text-sm md:text-base leading-relaxed max-w-2xl mx-auto">
-            We prioritize transparency in every transaction, ensuring that all carbon
-            credits are backed by verified projects. Our platform allows users to trace the
-            journey of each credit, fostering trust and accountability.
+            We prioritize transparency in every waste transaction, ensuring that all recovery
+            efforts are backed by AI verification and blockchain records. Our platform allows users
+            to trace the journey of their waste, fostering trust and accountability.
           </p>
         </div>
       </div>

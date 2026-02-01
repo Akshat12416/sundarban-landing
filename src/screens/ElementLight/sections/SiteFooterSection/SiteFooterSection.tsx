@@ -1,29 +1,29 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Github, Twitter, Linkedin, Mail, Phone, MapPin, Leaf, Shield, Users } from "lucide-react";
+import { Github, Twitter, Linkedin, Mail, Phone, MapPin, Recycle, Shield, Users } from "lucide-react";
 
 export const SiteFooterSection = (): JSX.Element => {
   const footerRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   const platformLinks = [
-    { name: "Carbon Trading", href: "#" },
+    { name: "Waste Collection", href: "#" },
     { name: "Carbon Credits", href: "#" },
-    { name: "Verification", href: "#" },
+    { name: "AI Verification", href: "#" },
     { name: "Marketplace", href: "#marketplace" },
-    { name: "Analytics", href: "#" }
+    { name: "Impact Dashboard", href: "#" }
   ];
 
   const companyLinks = [
     { name: "About Us", href: "#" },
     { name: "Our Mission", href: "#" },
-    { name: "Careers", href: "#" },
+    { name: "Recyclers Network", href: "#" },
     { name: "Press Kit", href: "#" },
     { name: "Partners", href: "#" }
   ];
 
   const resourceLinks = [
     { name: "Documentation", href: "#" },
-    { name: "API Reference", href: "#" },
+    { name: "Mobile App", href: "#" },
     { name: "Help Center", href: "#" },
     { name: "Blog", href: "#" },
     { name: "Whitepaper", href: "#" }
@@ -33,7 +33,7 @@ export const SiteFooterSection = (): JSX.Element => {
     { name: "Privacy Policy", href: "#" },
     { name: "Terms of Service", href: "#" },
     { name: "Cookie Policy", href: "#" },
-    { name: "GDPR Compliance", href: "#" }
+    { name: "KYC/AML Policy", href: "#" }
   ];
 
   const socialLinks = [
@@ -45,19 +45,19 @@ export const SiteFooterSection = (): JSX.Element => {
 
   const features = [
     { 
-      icon: Leaf, 
-      title: "100% Verified", 
-      description: "All carbon credits are blockchain-verified"
+      icon: Recycle, 
+      title: "100% Verified Recovery", 
+      description: "All waste recovery is AI & blockchain-verified"
     },
     { 
       icon: Shield, 
-      title: "Secure Trading", 
-      description: "Military-grade encryption & security"
+      title: "Secure Payments", 
+      description: "Dual-mode: Bank transfer & crypto wallet"
     },
     { 
       icon: Users, 
-      title: "Global Network", 
-      description: "Connected with 50+ countries worldwide"
+      title: "Community Driven", 
+      description: "Connected with 200+ recyclers nationwide"
     }
   ];
 
@@ -108,13 +108,13 @@ export const SiteFooterSection = (): JSX.Element => {
               }`}>
                 <img
                   className="w-8 h-8 object-cover sm:w-8 sm:h-8 mb-4 hover:opacity-80 transition-opacity duration-300"
-                  alt="CarbonChain Logo"
+                  alt="Chips Logo"
                   src="/src/photos/logo.jpg"
                   loading="lazy"
                 />
                 <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-sm">
-                  Leading the future of sustainable carbon trading through blockchain innovation. 
-                  Join thousands of organizations making a positive environmental impact.
+                  Leading the circular economy revolution through AI-powered waste recovery and blockchain-verified carbon credits. 
+                  Join thousands of contributors making Delhi cleaner while earning rewards.
                 </p>
               </div>
 
@@ -122,15 +122,15 @@ export const SiteFooterSection = (): JSX.Element => {
               <div className="space-y-3">
                 <div className="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors duration-300 group cursor-pointer">
                   <Mail size={16} className="group-hover:text-green-400 transition-colors" />
-                  <span className="text-sm">contact@carbonchain.eco</span>
+                  <span className="text-sm">contact@chips-platform.eco</span>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors duration-300 group cursor-pointer">
                   <Phone size={16} className="group-hover:text-green-400 transition-colors" />
-                  <span className="text-sm">+1 (555) 123-4567</span>
+                  <span className="text-sm">+91 (11) 1234-5678</span>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-400 hover:text-white transition-colors duration-300 group cursor-pointer">
                   <MapPin size={16} className="group-hover:text-green-400 transition-colors" />
-                  <span className="text-sm">San Francisco, CA 94103</span>
+                  <span className="text-sm">New Delhi, India 110001</span>
                 </div>
               </div>
             </div>
@@ -255,10 +255,10 @@ export const SiteFooterSection = (): JSX.Element => {
             {/* Copyright */}
             <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-8">
               <p className="text-gray-500 text-sm">
-                © 2025 CarbonChain. All rights reserved.
+                © 2025 Chips Platform. All rights reserved.
               </p>
               <p className="text-gray-600 text-xs">
-                Empowering sustainable futures through blockchain innovation
+                Transforming waste into verified carbon credits through blockchain innovation
               </p>
             </div>
 

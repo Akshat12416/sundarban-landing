@@ -11,7 +11,7 @@ export const MainContentSection = (): JSX.Element => {
   const textRef = useRef<HTMLParagraphElement>(null);
   const separatorRef = useRef<HTMLDivElement>(null);
 
-  const rotatingWords = ["Sustainable", "Green", "Eco-Friendly", "Carbon-Neutral"];
+  const rotatingWords = ["Circular", "Verified", "Blockchain-Backed", "Rewarding"];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -70,7 +70,7 @@ export const MainContentSection = (): JSX.Element => {
               words={rotatingWords}
               className="text-[#1DBF73] inline-block min-w-[200px] lg:min-w-[300px]"
             /> <br />
-            Future.
+            Economy.
           </h2>
         </div>
 
@@ -88,11 +88,11 @@ export const MainContentSection = (): JSX.Element => {
               className="w-full max-w-[300px] [font-family:'Inter',Helvetica] font-normal text-[#575757] text-sm md:text-[15px] tracking-[0] leading-[19.2px] text-center lg:text-right"
             >
               We prioritize transparency in every
-              transaction, ensuring that all carbon
-              credits are backed by verified projects.
-              Our platform allows users to trace the
-              journey of each credit, fostering trust and
-              accountability.
+              waste recovery transaction, ensuring that all
+              carbon credits are backed by verified projects.
+              Our platform uses AI and blockchain to trace the
+              journey of each waste submission, fostering trust and
+              accountability across the circular economy.
             </p>
           </div>
         </div>

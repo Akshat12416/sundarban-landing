@@ -14,9 +14,9 @@ export const OverviewSection = (): JSX.Element => {
   const transformRef = useRef<HTMLSpanElement>(null);
 
   const statisticsData = [
-    { number: 30, suffix: "+", label: "Awards." },
-    { number: 32, suffix: "+", label: "Investments." },
-    { number: 10, suffix: "K", label: "Users." },
+    { number: 50, suffix: "K+", label: "Waste Recovered." },
+    { number: 200, suffix: "+", label: "Recyclers Connected." },
+    { number: 15, suffix: "K", label: "Contributors." },
   ];
 
   useEffect(() => {
@@ -87,19 +87,19 @@ export const OverviewSection = (): JSX.Element => {
           ref={el => addToBarRefs(el, 0)}
           className="w-full md:w-[300px] h-fit [font-family:'Inter',Helvetica] font-medium text-[#0f0f0f] text-base text-center md:text-left tracking-[-0.32px] leading-[25.6px] hover:text-[#1DBF73] transition-colors duration-300"
         >
-          Transparency
+          AI-Powered Verification
         </div>
         <div 
           ref={el => addToBarRefs(el, 1)}
           className="w-full md:w-[300px] h-fit [font-family:'Inter',Helvetica] font-medium text-[#0f0f0f] text-base text-center tracking-[-0.32px] leading-[25.6px] hover:text-[#1DBF73] transition-colors duration-300"
         >
-          Green Energy
+          Blockchain Security
         </div>
         <div 
           ref={el => addToBarRefs(el, 2)}
           className="w-full md:w-[300px] h-fit [font-family:'Inter',Helvetica] font-medium text-[#0f0f0f] text-base text-center md:text-right tracking-[-0.32px] leading-[25.6px] hover:text-[#1DBF73] transition-colors duration-300"
         >
-          Eco Friendly
+          Circular Economy
         </div>
       </div>
 
@@ -111,27 +111,27 @@ export const OverviewSection = (): JSX.Element => {
             ref={el => addToOverviewRefs(el, 0)}
             className="h-full w-fit [font-family:'Inter',Helvetica] font-bold text-[#0f0f0f] text-xl md:text-2xl text-center lg:text-left align-text-top tracking-[-0.48px] leading-[38.4px] lg:self-start"
           >
-            Your Path to <span className="text-[#1DBF73]">Sustainable</span> <br />
-            Change
+            Your Path to <span className="text-[#1DBF73]">Verified</span> <br />
+            Waste Recovery
           </div>
 
           <div 
             ref={el => addToOverviewRefs(el, 1)}
             className="h-fit w-fit [font-family:'Inter',Helvetica] font-bold text-[#0f0f0f] text-sm md:text-base text-center lg:text-right tracking-[-0.32px] leading-[25.6px] space-y-1"
           >
-            <div className="hover:text-[#1DBF73] transition-colors duration-300">Transparent Carbon Action</div>
-            <div className="hover:text-[#1DBF73] transition-colors duration-300">Carbon Credits, Simplified</div>
-            <div className="hover:text-[#1DBF73] transition-colors duration-300">Real Projects. Real Impact.</div>
-            <div className="hover:text-[#1DBF73] transition-colors duration-300">Traceable Impact, Trusted Results</div>
+            <div className="hover:text-[#1DBF73] transition-colors duration-300">Transparent Waste Tracking</div>
+            <div className="hover:text-[#1DBF73] transition-colors duration-300">Smart Waste Classification</div>
+            <div className="hover:text-[#1DBF73] transition-colors duration-300">Real Recovery. Real Credits.</div>
+            <div className="hover:text-[#1DBF73] transition-colors duration-300">Dual Payment Options</div>
           </div>
 
           <div 
             ref={el => addToOverviewRefs(el, 2)}
             className="h-full w-fit [font-family:'Inter',Helvetica] font-bold text-[#0f0f0f] text-5xl md:text-6xl lg:text-[80px] text-center lg:text-right tracking-[-1.60px] leading-tight lg:leading-[128px]"
           >
-            <span ref={measureRef} className="block hover:text-[#1DBF73] transition-colors duration-300">Measure.</span>
-            <span ref={tradeRef} className="block hover:text-[#1DBF73] transition-colors duration-300">Trade.</span>
-            <span ref={transformRef} className="block text-[#1DBF73]">Transform.</span>
+            <span ref={measureRef} className="block hover:text-[#1DBF73] transition-colors duration-300">Collect.</span>
+            <span ref={tradeRef} className="block hover:text-[#1DBF73] transition-colors duration-300">Verify.</span>
+            <span ref={transformRef} className="block text-[#1DBF73]">Reward.</span>
           </div>
         </div>
 

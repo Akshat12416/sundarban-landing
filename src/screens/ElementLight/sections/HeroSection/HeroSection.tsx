@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useCallback, useState } from "react";
+import React, { useEffect, useRef, useCallback, useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -15,6 +15,19 @@ interface HeroSectionProps {
   onLoad?: () => void;
 }
 
+// Check if hero has been loaded in this session
+const isHeroLoadedOnce = (): boolean => {
+  if (typeof window === 'undefined') return false;
+  return sessionStorage.getItem('heroLoaded') === 'true';
+};
+
+// Mark hero as loaded in session
+const markHeroLoaded = (): void => {
+  if (typeof window !== 'undefined') {
+    sessionStorage.setItem('heroLoaded', 'true');
+  }
+};
+
 export const HeroSection: React.FC<HeroSectionProps> = ({ onLoad }) => {
   const heroRef = useRef<HTMLDivElement>(null);
   const parallaxRef = useRef<HTMLImageElement>(null);
@@ -23,6 +36,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLoad }) => {
   const newParaRef = useRef<HTMLParagraphElement>(null);
   const ctxRef = useRef<gsap.Context>();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isInitialLoad, setIsInitialLoad] = useState(false);
+
+  // Check if this is the initial load
+  const isFirstLoad = useMemo(() => !isHeroLoadedOnce(), []);
 
   // Menu items for StaggeredMenu - kept exactly as original
   const menuItems = [
@@ -58,7 +75,27 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLoad }) => {
   }, []);
 
   useEffect(() => {
-    // Dispatch hero loaded event immediately when component mounts
+    // If this is not the initial load, skip animations and just mark as loaded
+    if (!isFirstLoad) {
+      // Set all elements to visible state immediately without animation
+      if (titleRef.current) {
+        gsap.set(titleRef.current, { opacity: 1, y: 0 });
+      }
+      if (subtitleRef.current) {
+        gsap.set(subtitleRef.current, { opacity: 1, y: 0 });
+      }
+      if (newParaRef.current) {
+        gsap.set(newParaRef.current, { opacity: 1, y: 0 });
+      }
+      setIsInitialLoad(false);
+      return;
+    }
+
+    // Mark as loaded so subsequent visits won't animate
+    markHeroLoaded();
+    setIsInitialLoad(true);
+
+    // Dispatch hero loaded event immediately when component mounts on first load
     window.dispatchEvent(new CustomEvent('heroLoaded'));
 
     if (ctxRef.current) {
@@ -132,7 +169,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLoad }) => {
         ctxRef.current.revert();
       }
     };
-  }, []);
+  }, [isFirstLoad]);
 
   return (
     <>
@@ -168,8 +205,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLoad }) => {
               </div>
 
               {/* Menu and Login wrapper - exactly as original */}
-              <div className="flex items-center gap-2 md:gap-2">
-                <Link to="/login-type-selector" className="[font-family:'Inter',Helvetica] font-semibold bg-[#1DBF73] px-5 rounded-full py-2 text-white hover:text-[#1DBF73] text-base md:text-lg tracking-[0] leading-[24px] cursor-pointer relative group hidden md:block">
+              <div className="flex items-center gap-4 md:gap-4">
+                <Link to="/login-type-selector" className="[font-family:'Inter',Helvetica] font-semibold bg-[#1DBF73] px-5 rounded-full py-2 text-white text-base md:text-lg tracking-[0] leading-[24px] cursor-pointer relative group hidden md:block">
                   Log In
                 </Link>
 
@@ -217,7 +254,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLoad }) => {
                 </div>
                 <div className="mb-4 sm:mb-6">
                   <p ref={newParaRef} className="[font-family:'Inter',Helvetica] font-bold text-black/80 text-xl sm:text-sm md:text-xl text-left tracking-[-0.20px] sm:tracking-[-0.40px] md:tracking-[-0.80px] leading-4 sm:leading-5 px-4 sm:px-2 md:px-0">
-                    Empowering Climate Action Through Blockchain Innovation
+                    Transforming Waste into Verified Carbon Credits
                   </p>
                 </div>
               </div>
@@ -226,10 +263,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onLoad }) => {
                 <div className="max-w-full md:max-w-[499px]">
                   <div className="mb-4 sm:mb-6">
                     <p ref={subtitleRef} className="[font-family:'Inter',Helvetica] font-bold text-black/80 text-xs sm:text-sm md:text-[16px] text-center md:text-right tracking-[-0.20px] sm:tracking-[-0.40px] md:tracking-[-0.80px] leading-4 sm:leading-5 px-4 sm:px-2 md:px-0">
-                      Our blockchain-enabled carbon credit platform ensures
-                      transparency and integrity in the voluntary carbon market.{" "}
-                      Join us in making a measurable impact through verified
-                      afforestation projects.
+                      Our blockchain-enabled platform connects waste contributors
+                      with verified recyclers and plantation projects.{" "}
+                      Join us in creating a circular economy where every piece of waste
+                      generates measurable environmental impact.
                     </p>
                   </div>
 

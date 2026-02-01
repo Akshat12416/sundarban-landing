@@ -39,8 +39,8 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   displayItemNumbering = true,
   className,
   logoUrl = '/src/photos/logo.jpg',
-  menuButtonColor = '#fff',
-  openMenuButtonColor = '#fff',
+  menuButtonColor = '#000',
+  openMenuButtonColor = '#000',
   changeMenuColorOnOpen = true,
   embedded = false,
   accentColor = '#228B22',
@@ -411,7 +411,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         {/* Menu Toggle Button */}
         <button
           ref={toggleBtnRef}
-          className="sm-toggle relative inline-flex items-center gap-[0.25rem] sm:gap-[0.3rem] bg-transparent border-0 cursor-pointer text-white font-medium text-sm sm:text-base leading-none overflow-visible pointer-events-auto z-[9999]"
+          className="sm-toggle relative inline-flex items-center gap-[0.25rem] sm:gap-[0.3rem] bg-transparent border-0 cursor-pointer text-black font-medium text-sm sm:text-base leading-none overflow-visible pointer-events-auto z-[9999]"
           style={{
             position: embedded && open ? 'fixed' : 'relative',
             top: embedded && open ? '1.5rem' : 'auto',
@@ -618,6 +618,11 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
           top: 1.5rem !important;
           right: 1.5rem !important;
           z-index: 9999 !important;
+          color: #000 !important;
+        }
+
+        /* Always use black text for menu button */
+        .sm-toggle {
           color: #000 !important;
         }
 
